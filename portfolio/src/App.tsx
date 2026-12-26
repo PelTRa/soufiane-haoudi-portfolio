@@ -1,6 +1,6 @@
 const BASE = import.meta.env.BASE_URL;
 import { useEffect, useRef, useState, type FormEvent, type CSSProperties } from "react";
-import { ArrowUpRight, ArrowDown, ArrowRight, Plus, Minus, X, Check, Loader2 } from "lucide-react";
+import { Sun, Moon, ArrowUpRight, ArrowDown, ArrowRight, Plus, Minus, X, Check, Loader2 } from "lucide-react";
 import Lenis from "lenis";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -35,6 +35,14 @@ export default function Home() {
   const [filter, setFilter] = useState("All work");
   const [expanded, setExpanded] = useState<number | null>(0);
   const [activeProject, setActiveProject] = useState<keyof typeof projects | null>(null);
+  const [night, setNight] = useState(document.documentElement.dataset.theme !== "light");
+  function switchTheme() {
+    const theme = night ? "light" : "dark";
+    document.documentElement.dataset.theme = theme;
+    document.querySelector('meta[name="theme-color"]')?.setAttribute("content",night ? "#faf7ef" : "#10131a");
+    try { localStorage.setItem("theme", theme); } catch {}
+    setNight(!night);
+  }
   const [contactOpen, setContactOpen] = useState(false);
   const [mobileMenu, setMobileMenu] = useState(false);
   const [formState, setFormState] = useState<"idle" | "sending" | "success" | "error">("idle");
@@ -69,8 +77,7 @@ export default function Home() {
     document.querySelectorAll(".rv").forEach(el => reveal.observe(el));
     const ctx = gsap.context(() => {
       if (!reduced) {
-        gsap.fromTo(".hero-title span", { yPercent: 110, clipPath: "inset(100% 0 -0.2em 0)" }, { yPercent: 0, clipPath: "inset(0% 0 -0.2em 0)", duration: 1.45, stagger: .14, ease: "power3.out", delay: .15 });
-        gsap.fromTo(".hero-name", { yPercent: 105 }, { yPercent: 0, duration: 1.8, ease: "power3.out", delay: .3 });
+        gsap.fromTo(".headline span", { yPercent: 110, clipPath: "inset(100% 0 -0.2em 0)" }, { yPercent: 0, clipPath: "inset(0% 0 -0.2em 0)", duration: 1.45, stagger: .14, ease: "power3.out", delay: .15 });
         gsap.fromTo(".reflect-band", { x: i => Math.sin(i * .37) * 75 + Math.cos(i * .19) * 35 }, { x: 0, ease: "none", scrollTrigger: { trigger: ".reflect", start: "top bottom", end: "top 18%", scrub: 1 } });
         gsap.fromTo(".work-slice", { y: i => Math.sin(i * .35) * 12, x: i => (i - 36) * .25 }, { y: 0, x: 0, ease: "none", scrollTrigger: { trigger: ".veleray-frame", start: "top 95%", end: "center 55%", scrub: 1 } });
         gsap.to(".approach", { "--sx": "78%", ease: "none", scrollTrigger: { trigger: ".approach", start: "top bottom", end: "bottom top", scrub: 1 } });
@@ -113,9 +120,10 @@ export default function Home() {
   return <>
     <a className="skip-link" href="#work">Skip to work</a>
     <header className="nav" ref={navRef} data-ink="dark" data-menu={mobileMenu}>
-      <a href="#home" onClick={e => {e.preventDefault();goTo("#home");}} className="wordmark" aria-label="Soufiane Haoudi home">sh<span>.</span></a>
+      <a href="#home" onClick={e => {e.preventDefault();goTo("#home");}} className="wordmark" aria-label="Soufiane Haoudi home">Soufiane Haoudi<span>.</span></a>
       <nav aria-label="Main navigation" className="desktop-nav">{[['Work','work'],['Approach','approach'],['Services','services']].map(([name,id]) => <a key={id} href={`#${id}`} onClick={e=>{e.preventDefault();goTo(`#${id}`);}}>{name}</a>)}</nav>
       <button className="nav-contact" onClick={()=>openContact()}>Let’s talk <ArrowUpRight size={15}/></button>
+      <button className="theme" aria-label="Night mode" aria-pressed={night} title={night?"Switch to light mode":"Switch to night mode"} onClick={switchTheme}>{night?<Sun size={19}/>:<Moon size={19}/>}</button>
       <button className="menu-toggle" aria-expanded={mobileMenu} aria-label={mobileMenu ? "Close navigation" : "Open navigation"} onClick={()=>setMobileMenu(!mobileMenu)}>{mobileMenu ? <X size={22}/> : <><span/><span/></>}</button>
     </header>
     {mobileMenu && <nav className="mobile-nav" aria-label="Mobile navigation">{[['Work','work'],['Approach','approach'],['Services','services'],['Contact','contact']].map(([name,id])=><a key={id} href={`#${id}`} onClick={e=>{e.preventDefault();goTo(`#${id}`);}}>{name}<ArrowUpRight/></a>)}</nav>}
@@ -123,12 +131,25 @@ export default function Home() {
     <svg className="filter-defs" aria-hidden="true"><defs><filter id="ripple"><feTurbulence type="fractalNoise" baseFrequency="0.0025 0.035" numOctaves="2" seed="7"><animate attributeName="baseFrequency" dur="16s" values="0.0025 0.035;0.0025 0.042;0.0025 0.035" repeatCount="indefinite"/></feTurbulence><feDisplacementMap in="SourceGraphic" scale="3" xChannelSelector="R" yChannelSelector="G"/></filter></defs></svg>
     <main>
       <section id="home" className="sheet hero" data-ink="dark">
-        <div className="hero-art" aria-hidden="true"/>
-        <div className="hero-top cap">Independent copy & creative strategy <span>English · Français · Darija</span></div>
-        <div className="hero-message"><p className="eyebrow cap rv">Clear thinking. Persuasive writing.</p><h1 className="hero-title"><span>Words that</span><span><em>move people.</em></span></h1><p className="hero-description rv">I turn customer insight into ads, emails, and pages<br className="desktop-break"/> that give people a reason to take the next step.</p><a className="text-link hero-link rv" href="#work" onClick={e=>{e.preventDefault();goTo("#work");}}>Explore the work <ArrowDown size={16}/></a></div>
-        <div className="hero-role cap">Direct response copywriter<br/>& creative strategist</div>
-        <div className="name-mask"><div className="hero-name" aria-hidden="true">SOUFIANE<span> HAOUDI</span></div></div>
-        <div className="hero-bottom cap"><span>Soufiane Haoudi</span><span>Thoughtfully written. Built for response.</span><button onClick={()=>goTo("#work")} aria-label="Scroll to selected work"><ArrowDown size={15}/></button></div>
+        <div className="intro">
+          <div>
+            <p className="byline cap">Direct response copywriter &amp; creative strategist</p>
+            <h1 className="headline"><span>Words that</span><span><em>move people.</em></span></h1>
+            <p className="summary">I’m Soufiane. I turn customer research into ads, emails and landing pages for DTC and wellness brands.</p>
+            <div className="actions"><button onClick={()=>goTo("#work")}>Explore my work <ArrowDown size={17}/></button><button onClick={()=>openContact()}>Let’s talk <ArrowUpRight size={17}/></button></div>
+          </div>
+          <div className="post" aria-hidden="true">
+            <div className="stamp"><img src={BASE+"assets/stamp.png"} alt="" fetchPriority="high"/></div>
+            <svg viewBox="0 0 240 120" fill="none" stroke="currentColor" strokeWidth="2">
+              <circle cx="174" cy="60" r="56"/><circle cx="174" cy="60" r="49"/>
+              <path id="arc" d="M134 60a40 40 0 1 1 80 0a40 40 0 1 1-80 0" stroke="none"/>
+              <text fill="currentColor" stroke="none" fontSize="12" letterSpacing="2"><textPath href="#arc">SOUFIANE • HAOUDI • COPY • </textPath></text>
+              <text x="174" y="72" textAnchor="middle" fontSize="35" stroke="none" fill="currentColor">✳</text>
+              {[38,52,66,80].map(y=><path key={y} d={`M0 ${y} q30 -16 60 0 t60 0`}/>)}
+            </svg>
+          </div>
+        </div>
+        <div className="folio cap"><span>01 / Portfolio</span><span>English · Français · Darija</span></div>
       </section>
       <section id="work" className="sheet work" data-ink="dark">
         <div className="section-top cap"><span>01 / Selected work</span><span>A look behind the words</span></div>
