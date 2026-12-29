@@ -30,7 +30,7 @@ jobs:
         run: npm ci
         working-directory: portfolio
       - name: Build portfolio
-        run: npm run build -- --base=/soufiane-haoudi-portfolio/
+        run: npm run build
         working-directory: portfolio
       - name: Upload website
         uses: actions/upload-pages-artifact@v4
