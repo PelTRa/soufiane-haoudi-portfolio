@@ -1,9 +1,72 @@
+import { Hero } from "./Hero";
+import { Portrait } from "./Portrait";
 import { useEffect, useLayoutEffect, useRef, useState, type FormEvent } from "react";
-import { Sun, Moon, ArrowUpRight, ArrowDown, ArrowRight, Plus, Minus, X, Check } from "lucide-react";
+import { Sun, Moon, ArrowUpRight, ArrowRight, Plus, Minus, X, Check, Layers, Lightbulb, Heart, Briefcase, Menu, MessageCircleMore, PenTool, FileText, Search, Headphones, PencilLine } from "lucide-react";
 
 const BASE = import.meta.env.BASE_URL;
 const EMAIL = "hello@soofiane.com";
 const LOOP = "M694 413C738 353 760 312 812 312C869 312 914 356 914 413C914 470 869 514 812 514C760 514 738 473 694 413C650 353 628 312 576 312C519 312 474 356 474 413C474 470 519 514 576 514C628 514 650 473 694 413Z";
+
+const navigation = [
+  ["Work", "work", Layers], ["Approach", "approach", Lightbulb],
+  ["About me", "about", Heart], ["Services", "services", Briefcase],
+] as const;
+
+function SectionLinks({ close }: { close?: () => void }) {
+  const [active, setActive] = useState("work");
+  useEffect(() => {
+    const sections = navigation.map(([, id]) => document.getElementById(id)!);
+    function update() {
+      const current = sections.filter(section => section.getBoundingClientRect().top <= window.innerHeight * .35).pop();
+      setActive(current?.id ?? "work");
+    }
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    return () => {
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+    };
+  }, []);
+  return navigation.map(([label, id, Icon]) =>
+    <a key={id} href={`#${id}`} aria-current={active === id ? "location" : undefined} onClick={close}>
+      <Icon size={16} aria-hidden="true"/>{label}
+    </a>
+  );
+}
+
+function InfinityMark() {
+  return (
+    <svg className="infinity-mark" viewBox="430 268 528 290" width="32" height="18"
+      fill="none" stroke="currentColor" strokeWidth="74" strokeLinecap="round" aria-hidden="true">
+      <path d={LOOP} pathLength="1"/>
+    </svg>
+  );
+}
+
+function BrandArt({ footer = false }: { footer?: boolean }) {
+  return (
+    <svg className={footer ? "footer-art" : "brand-art"} viewBox="114 173 1940 395" width="150" height="31"
+      fill="currentColor" fillRule="evenodd" aria-hidden="true" focusable="false">
+      <g className="brand-ideas">
+        <g style={{ animationDelay: "340ms" }}><path transform="translate(770 0)" d="M0 282H80V548H0ZM2 188H78V255H2Z"/></g>
+        <g style={{ animationDelay: "420ms" }}><path transform="translate(875 0)" d="M276 188V548H199V517C182 542 152 555 118 555C48 555 0 499 0 415C0 332 47 275 117 275C150 275 179 288 196 310V188ZM196 415C196 367 175 339 139 339C103 339 81 368 81 415C81 462 103 491 139 491C175 491 196 463 196 415Z"/></g>
+        <g style={{ animationDelay: "500ms" }}><path transform="translate(-600 0)" d="M2042 437H1855C1859 473 1878 492 1915 492C1937 492 1954 483 1961 467H2039C2026 523 1976 556 1912 556C1827 556 1771 503 1771 416C1771 334 1829 275 1909 275C1999 275 2047 339 2042 437ZM1856 386H1961C1958 356 1938 337 1909 337C1880 337 1861 354 1856 386Z"/></g>
+        <g style={{ animationDelay: "580ms" }}><path transform="translate(246 0)" d="M1227 367C1230 305 1279 275 1356 275C1431 275 1478 304 1478 373V510Q1478 535 1486 548H1401Q1396 540 1396 516Q1367 555 1305 555C1246 555 1214 522 1214 473C1214 417 1259 398 1325 389C1378 382 1395 379 1395 359C1395 341 1380 331 1352 331C1326 331 1312 342 1309 367ZM1396 424C1367 440 1298 431 1298 466C1298 484 1310 494 1333 494C1373 494 1396 470 1396 438Z"/></g>
+        <g style={{ animationDelay: "660ms" }}><path transform="translate(1747 0)" d="M243 361H166C163 341 147 331 123 331C100 331 87 339 87 352C87 369 112 372 144 378C197 388 250 399 250 462C250 521 200 555 124 555C47 555 3 521 0 462H80C83 487 101 498 129 498C155 498 170 489 170 474C170 458 150 454 111 447C56 437 8 426 8 368C8 308 55 275 126 275C196 275 239 309 243 361Z"/></g>
+      </g>
+      <g className="brand-name">
+        <g style={{ animationDelay: "2110ms" }}><path d="M436 298H333C331 269 310 254 277 254C251 254 233 265 233 282C233 304 253 310 312 322C400 339 432 366 432 427C432 505 375 553 281 553C189 553 130 508 127 424H229C232 463 251 480 289 480C321 480 341 467 341 447C341 425 321 419 261 407C174 389 140 363 140 301C140 232 199 187 286 187C371 187 432 226 436 298Z"/></g>
+        <g style={{ animationDelay: "2155ms" }}><path d="M961 548V345H940V282H961V271C961 202 1008 170 1080 188V246C1050 237 1040 250 1040 282H1101V345H1040V548Z"/></g>
+        <g style={{ animationDelay: "2200ms" }}><path d="M1121 282H1201V548H1121ZM1123 188H1199V255H1123Z"/></g>
+        <g style={{ animationDelay: "2245ms" }}><path d="M1227 367C1230 305 1279 275 1356 275C1431 275 1478 304 1478 373V510Q1478 535 1486 548H1401Q1396 540 1396 516Q1367 555 1305 555C1246 555 1214 522 1214 473C1214 417 1259 398 1325 389C1378 382 1395 379 1395 359C1395 341 1380 331 1352 331C1326 331 1312 342 1309 367ZM1396 424C1367 440 1298 431 1298 466C1298 484 1310 494 1333 494C1373 494 1396 470 1396 438Z"/></g>
+        <g style={{ animationDelay: "2290ms" }}><path d="M1498 548V282H1575V315C1594 288 1625 275 1664 275C1720 275 1754 312 1754 376V548H1674V393Q1674 341 1631 341C1598 341 1578 365 1578 407V548Z"/></g>
+        <g style={{ animationDelay: "2335ms" }}><path d="M2042 437H1855C1859 473 1878 492 1915 492C1937 492 1954 483 1961 467H2039C2026 523 1976 556 1912 556C1827 556 1771 503 1771 416C1771 334 1829 275 1909 275C1999 275 2047 339 2042 437ZM1856 386H1961C1958 356 1938 337 1909 337C1880 337 1861 354 1856 386Z"/></g>
+      </g>
+      <path className="brand-thread" d={LOOP} fill="none" pathLength="1" stroke="var(--blue)" strokeWidth="74" strokeLinecap="round"/>
+    </svg>
+  );
+}
 
 function Wordmark({ onHome }: { onHome: () => void }) {
   const link = useRef<HTMLAnchorElement>(null);
@@ -19,8 +82,8 @@ function Wordmark({ onHome }: { onHome: () => void }) {
 
     // Default to the finished artwork if session storage isn't available.
     try {
-      const seen = sessionStorage.getItem("soofiane-intro");
-      sessionStorage.setItem("soofiane-intro", "seen");
+      const seen = sessionStorage.getItem("soofiane-intro-ideas");
+      sessionStorage.setItem("soofiane-intro-ideas", "seen");
       if (!seen && motion.matches && !window.scrollY && (!location.hash || location.hash === "#home")) {
         home.classList.add("is-introducing");
       }
@@ -29,6 +92,7 @@ function Wordmark({ onHome }: { onHome: () => void }) {
     let frame = 0;
     function update() {
       frame = 0;
+      header.classList.toggle("scrolled", window.scrollY > 4);
       const compact = motion.matches && hero.getBoundingClientRect().bottom <= header.offsetHeight;
       home.classList.toggle("is-compact", compact);
       if (!motion.matches || compact) home.classList.remove("is-introducing");
@@ -64,26 +128,8 @@ function Wordmark({ onHome }: { onHome: () => void }) {
   }, []);
 
   return (
-    <a ref={link} href="#home" onClick={onHome} className="wordmark" aria-label="Soofiane home">
-      <svg className="brand-art" viewBox="114 173 1940 395" width="150" height="31"
-        fill="currentColor" fillRule="evenodd" aria-hidden="true" focusable="false">
-        <g className="brand-ideas">
-          <g style={{ animationDelay: "217ms" }}><path transform="translate(770 0)" d="M0 282H80V548H0ZM2 188H78V255H2Z"/></g>
-          <g style={{ animationDelay: "269ms" }}><path transform="translate(875 0)" d="M276 188V548H199V517C182 542 152 555 118 555C48 555 0 499 0 415C0 332 47 275 117 275C150 275 179 288 196 310V188ZM196 415C196 367 175 339 139 339C103 339 81 368 81 415C81 462 103 491 139 491C175 491 196 463 196 415Z"/></g>
-          <g style={{ animationDelay: "320ms" }}><path transform="translate(-600 0)" d="M2042 437H1855C1859 473 1878 492 1915 492C1937 492 1954 483 1961 467H2039C2026 523 1976 556 1912 556C1827 556 1771 503 1771 416C1771 334 1829 275 1909 275C1999 275 2047 339 2042 437ZM1856 386H1961C1958 356 1938 337 1909 337C1880 337 1861 354 1856 386Z"/></g>
-          <g style={{ animationDelay: "371ms" }}><path transform="translate(246 0)" d="M1227 367C1230 305 1279 275 1356 275C1431 275 1478 304 1478 373V510Q1478 535 1486 548H1401Q1396 540 1396 516Q1367 555 1305 555C1246 555 1214 522 1214 473C1214 417 1259 398 1325 389C1378 382 1395 379 1395 359C1395 341 1380 331 1352 331C1326 331 1312 342 1309 367ZM1396 424C1367 440 1298 431 1298 466C1298 484 1310 494 1333 494C1373 494 1396 470 1396 438Z"/></g>
-          <g style={{ animationDelay: "422ms" }}><path transform="translate(1747 0)" d="M243 361H166C163 341 147 331 123 331C100 331 87 339 87 352C87 369 112 372 144 378C197 388 250 399 250 462C250 521 200 555 124 555C47 555 3 521 0 462H80C83 487 101 498 129 498C155 498 170 489 170 474C170 458 150 454 111 447C56 437 8 426 8 368C8 308 55 275 126 275C196 275 239 309 243 361Z"/></g>
-        </g>
-        <g className="brand-name">
-          <g style={{ animationDelay: "1349ms" }}><path d="M436 298H333C331 269 310 254 277 254C251 254 233 265 233 282C233 304 253 310 312 322C400 339 432 366 432 427C432 505 375 553 281 553C189 553 130 508 127 424H229C232 463 251 480 289 480C321 480 341 467 341 447C341 425 321 419 261 407C174 389 140 363 140 301C140 232 199 187 286 187C371 187 432 226 436 298Z"/></g>
-          <g style={{ animationDelay: "1378ms" }}><path d="M961 548V345H940V282H961V271C961 202 1008 170 1080 188V246C1050 237 1040 250 1040 282H1101V345H1040V548Z"/></g>
-          <g style={{ animationDelay: "1407ms" }}><path d="M1121 282H1201V548H1121ZM1123 188H1199V255H1123Z"/></g>
-          <g style={{ animationDelay: "1436ms" }}><path d="M1227 367C1230 305 1279 275 1356 275C1431 275 1478 304 1478 373V510Q1478 535 1486 548H1401Q1396 540 1396 516Q1367 555 1305 555C1246 555 1214 522 1214 473C1214 417 1259 398 1325 389C1378 382 1395 379 1395 359C1395 341 1380 331 1352 331C1326 331 1312 342 1309 367ZM1396 424C1367 440 1298 431 1298 466C1298 484 1310 494 1333 494C1373 494 1396 470 1396 438Z"/></g>
-          <g style={{ animationDelay: "1464ms" }}><path d="M1498 548V282H1575V315C1594 288 1625 275 1664 275C1720 275 1754 312 1754 376V548H1674V393Q1674 341 1631 341C1598 341 1578 365 1578 407V548Z"/></g>
-          <g style={{ animationDelay: "1493ms" }}><path d="M2042 437H1855C1859 473 1878 492 1915 492C1937 492 1954 483 1961 467H2039C2026 523 1976 556 1912 556C1827 556 1771 503 1771 416C1771 334 1829 275 1909 275C1999 275 2047 339 2042 437ZM1856 386H1961C1958 356 1938 337 1909 337C1880 337 1861 354 1856 386Z"/></g>
-        </g>
-        <path className="brand-thread" d={LOOP} fill="none" pathLength="1" stroke="var(--blue)" strokeWidth="74" strokeLinecap="round"/>
-      </svg>
+    <a ref={link} href="#home" onClick={onHome} className="wordmark" aria-label="Soofiane — Infinite Ideas, home">
+      <BrandArt/>
       <svg className="brand-progress" viewBox="430 268 528 290" width="48" height="27"
         fill="none" strokeWidth="74" strokeLinecap="round" aria-hidden="true" focusable="false">
         <path d={LOOP} stroke="var(--loop-track)"/>
@@ -175,28 +221,40 @@ function CoachingStory() {
   </>;
 }
 
+const previews = [
+  ["veleray", "veleray-cover", "Veleray ad concepts"],
+  ["health", "health-landing", "Booking page"],
+  ["veleray", "veleray-angles", "Veleray creative angles"],
+  ["health", "health-email", "Welcome email"],
+  ["health", "health-sales", "Sales page"],
+] as const;
+
+function ProjectStrip({ filter, onSelect }: { filter: string; onSelect: (key: keyof typeof projects) => void }) {
+  const slides = previews.filter(([key]) => filter === "All work" || (filter === "Ads & strategy") === (key === "veleray"));
+  // The case study buttons above are the keyboard and screen reader controls.
+  const repeats = Math.ceil(6 / slides.length);
+  return <div className="strip" aria-hidden="true">
+    <div className="track" key={filter}>
+      {[0,1].map(half => <div className="strip-half" key={half}>
+        {Array.from({ length: repeats }, (_, group) => slides.map(([key, name, label]) =>
+          <button key={group + name} tabIndex={-1} onClick={() => onSelect(key)} aria-label={label}>
+            <img src={BASE + "assets/" + name + ".webp"} loading="lazy" alt=""/>
+          </button>
+        ))}
+      </div>)}
+    </div>
+  </div>;
+}
+
 function SelectedWork({ onSelect }: { onSelect: (key: keyof typeof projects) => void }) {
   const [filter, setFilter] = useState("All work");
-  const grid = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const element = grid.current!;
-    if (!window.IntersectionObserver || !window.matchMedia || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const observer = new IntersectionObserver(([entry]) => {
-      if (!entry.isIntersecting) return;
-      element.classList.add("work-enter");
-      observer.disconnect();
-    });
-    observer.observe(element);
-    return () => observer.disconnect();
-  }, []);
 
   return (
     <section id="work" className="sheet work">
-      <div className="section-top cap"><span>01 / Selected work</span><span>A look behind the words</span></div>
+      <div className="section-top cap"><span>Selected work</span><span>Infinite Ideas in practice</span></div>
       <div className="work-heading">
-        <h2>Where do the<br/><em>ideas come from?</em></h2>
-        <p>A remedy your grandmother made.<br/>A journal you’ve just downloaded.<br className="desktop-break"/> See how each became a campaign idea.</p>
+        <h2>Where do the <em>ideas come from?</em></h2>
+        <p>A remedy your grandmother made. A journal you’ve just downloaded. See how each became a campaign idea.</p>
       </div>
       <div className="work-filters" role="group" aria-label="Filter selected work">
         {["All work", "Ads & strategy", "Funnels & copy"].map(item =>
@@ -205,7 +263,7 @@ function SelectedWork({ onSelect }: { onSelect: (key: keyof typeof projects) => 
           </button>
         )}
       </div>
-      <div ref={grid} className={`project-grid ${filter !== "All work" ? "is-filtered" : ""}`}>
+      <div data-reveal className={`project-grid ${filter !== "All work" ? "is-filtered" : ""}`}>
         {(["veleray", "health"] as const).map(key => {
           const isAd = key === "veleray";
           if (filter === (isAd ? "Funnels & copy" : "Ads & strategy")) return null;
@@ -236,6 +294,7 @@ function SelectedWork({ onSelect }: { onSelect: (key: keyof typeof projects) => 
           );
         })}
       </div>
+      <ProjectStrip filter={filter} onSelect={onSelect}/>
       <p className="work-footnote cap">Open a project to read the original work.</p>
     </section>
   );
@@ -243,7 +302,7 @@ function SelectedWork({ onSelect }: { onSelect: (key: keyof typeof projects) => 
 
 function OpeningExamples() {
   return (
-    <div className="openings">
+    <div className="openings" data-reveal>
       <figure>
         <svg viewBox="0 0 164 114" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" strokeLinecap="round">
           <path d="M13 86h138M22 95h19m8 0h43m17 4h26M9 99h14M43 105h32" strokeWidth="1"/>
@@ -284,20 +343,64 @@ function OpeningExamples() {
   );
 }
 
+const snackOpenings = [
+  "It’s 4 p.m. You reach into your bag. Your snack is still on the kitchen counter.",
+  "You checked the ingredients on every bar in the aisle. What made you pick this one?",
+  "You packed a snack for everyone in the back seat. How about the driver?",
+];
+
+function AboutMe() {
+  const [angle, setAngle] = useState(0);
+  return (
+    <section id="about" className="idea-note" aria-labelledby="idea-author">
+      <div className="idea-copy" data-reveal>
+        <p className="cap">About me</p>
+        <h2 id="idea-author">The mind behind <em>the ideas.</em></h2>
+        <p>I turned the two o’s in Soofiane into an infinity sign. It’s my shorthand for Infinite Ideas. Change the reader and the same product tells a different story.</p>
+        <div className="angle-example">
+          <div className="cap">
+            <span>One snack bar, three openings</span>
+            <span>0{angle + 1} / 0{snackOpenings.length}</span>
+          </div>
+          <div className="angle-lines" id="angle-lines" aria-live="polite" aria-atomic="true">
+            {snackOpenings.map((line, index) =>
+              <p key={line} aria-hidden={index !== angle}>“{line}”</p>
+            )}
+          </div>
+          <button className="cycle-angle" aria-controls="angle-lines"
+            onClick={() => setAngle(current => (current + 1) % snackOpenings.length)}>
+            <InfinityMark key={angle}/> Try another angle
+          </button>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 const services = [
   { title: "Ad creative & strategy", intro: "Give your next test a distinct idea.", body: "Research-led static concepts, video hooks, and editor-ready scripts. Each concept starts with one reader, one idea, and one clear action.", items: ["Static ad concepts & visual briefs", "Video hooks, scripts & storyboards", "Creative test plans & shot lists"] },
-  { title: "Email & funnel copy", intro: "Keep the conversation going, all the way to the offer.", body: "I connect the promise in your email to the offer on your page, then write the next step for a reader who’s still deciding.", items: ["Welcome, nurture & sales emails", "Landing pages & long-form sales pages", "Headlines, bullets & offer messaging"] },
-  { title: "Research & conversion audits", intro: "Find the words, objections, and gaps worth acting on.", body: "I compare your ads and pages with what customers say in reviews. You get a brief with the gaps I found and the changes I’d make first.", items: ["Customer language & objection research", "Positioning & message-match reviews", "Ad and page audits with rewrite recommendations"] },
+  {
+    title: "Full funnels & email copy",
+    intro: "From your first ad to the follow-up email.",
+    body: "I build your full sales funnel. I map the steps your customer takes, write the copy and connect the pages, checkout and emails. Each step gives your reader a reason to take the next one.",
+    items: ["Funnel strategy and setup", "Ads, landing pages and checkout copy", "Welcome, nurture and follow-up emails"],
+  },
+  {
+    title: "Funnel audits & research",
+    intro: "I find where you’re losing sales and what to fix first.",
+    body: "Are people clicking your ad but leaving the page? Adding to their cart but never checking out? I review the numbers at each step alongside your copy and customer feedback to pinpoint where buyers drop off.",
+    items: ["Drop-off analysis from ad to checkout", "Customer research and message review", "Prioritized fixes and copy recommendations"],
+  },
 ];
 
 export default function Home() {
-  const [expanded, setExpanded] = useState<number | null>(0);
+  const [expanded, setExpanded] = useState<number | null>(null);
   const [activeProject, setActiveProject] = useState<keyof typeof projects | null>(null);
-  const [night, setNight] = useState(document.documentElement.dataset.theme !== "light");
+  const [night, setNight] = useState(document.documentElement.dataset.theme === "dark");
   function switchTheme() {
     const theme = night ? "light" : "dark";
     document.documentElement.dataset.theme = theme;
-    document.querySelector('meta[name="theme-color"]')?.setAttribute("content",night ? "#faf7ef" : "#10131a");
+    document.querySelector('meta[name="theme-color"]')?.setAttribute("content",night ? "#ffffff" : "#0d0f17");
     try { localStorage.setItem("theme", theme); } catch {}
     setNight(!night);
   }
@@ -309,6 +412,24 @@ export default function Home() {
   const caseDialog = useRef<HTMLDialogElement>(null);
   const contactDialog = useRef<HTMLDialogElement>(null);
   const fallbackEmail = useRef<HTMLAnchorElement>(null);
+
+  useEffect(() => {
+    if (!window.IntersectionObserver || !window.matchMedia?.("(prefers-reduced-motion: no-preference)").matches) return;
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        // Replay the footer mark on re-entry, independently of the header intro.
+        if (entry.target.getAttribute("data-reveal") === "wordmark") {
+          entry.target.classList.toggle("is-introducing", entry.isIntersecting);
+          continue;
+        }
+        if (!entry.isIntersecting) continue;
+        observer.unobserve(entry.target);
+        entry.target.classList.add("in-view");
+      }
+    });
+    document.querySelectorAll("main [data-reveal]").forEach(element => observer.observe(element));
+    return () => observer.disconnect();
+  }, []);
 
   // A direct fragment link can arrive before React mounts its section.
   useLayoutEffect(() => {
@@ -352,56 +473,105 @@ export default function Home() {
     <a className="skip-link" href="#work" onClick={()=>setMobileMenu(false)}>Skip to work</a>
     <header className="nav">
       <Wordmark onHome={()=>setMobileMenu(false)}/>
-      <nav aria-label="Main navigation" className="desktop-nav">{[['Work','work'],['Approach','approach'],['Services','services']].map(([name,id]) => <a key={id} href={`#${id}`}>{name}</a>)}</nav>
-      <button className="nav-contact" onClick={()=>openContact()}>Let’s talk <ArrowUpRight size={15}/></button>
-      <button className="theme" aria-label="Night mode" aria-pressed={night} title={night?"Switch to light mode":"Switch to night mode"} onClick={switchTheme}>{night?<Sun size={19}/>:<Moon size={19}/>}</button>
-      <button ref={menuToggle} className="menu-toggle" aria-expanded={mobileMenu} aria-label={mobileMenu ? "Close navigation" : "Open navigation"} onClick={()=>setMobileMenu(!mobileMenu)}>{mobileMenu ? <X size={22}/> : <><span/><span/></>}</button>
+      <nav aria-label="Main navigation" className="desktop-nav"><SectionLinks/></nav>
+      <div className="utilities">
+        <button className="theme" aria-label="Night mode" aria-pressed={night} title={night?"Switch to light mode":"Switch to night mode"} onClick={switchTheme}>{night?<Sun size={19}/>:<Moon size={19}/>}</button>
+        <button className="nav-contact" onClick={() => openContact()}><MessageCircleMore size={17}/> Let’s talk</button>
+        <button ref={menuToggle} className="menu-toggle" aria-expanded={mobileMenu} aria-label={mobileMenu ? "Close navigation" : "Open navigation"} onClick={() => setMobileMenu(!mobileMenu)}>
+          {mobileMenu ? <X size={21}/> : <Menu size={21}/>}
+        </button>
+      </div>
     </header>
-    {mobileMenu && <nav className="mobile-nav" aria-label="Mobile navigation">{[['Work','work'],['Approach','approach'],['Services','services'],['Contact','contact']].map(([name,id])=><a key={id} href={`#${id}`} onClick={()=>setMobileMenu(false)}>{name}<ArrowUpRight/></a>)}</nav>}
+    {mobileMenu && <>
+      <div className="scrim" onClick={() => setMobileMenu(false)}/>
+      <nav className="mobile-nav" aria-label="Mobile navigation">
+        <SectionLinks close={() => setMobileMenu(false)}/>
+        <a href="#contact" onClick={() => setMobileMenu(false)}><MessageCircleMore size={16}/>Contact</a>
+      </nav>
+    </>}
     <main inert={mobileMenu}>
-      <section id="home" className="sheet hero">
-        <div className="intro">
-          <div>
-            <p className="byline cap">Direct response copywriter &amp; creative strategist</p>
-            <h1 className="headline"><span>Infinite ideas.</span><span><em>One reader.</em></span></h1>
-            <p className="summary">I’m Soufiane. I write ads, emails and landing pages for DTC and wellness brands. I start with what your customer is thinking just before they buy.</p>
-            <div className="actions"><a href="#work">Explore my work <ArrowDown size={17}/></a><button onClick={()=>openContact()}>Let’s talk <ArrowUpRight size={17}/></button></div>
-          </div>
-          <div className="post" aria-hidden="true">
-            <div className="stamp"><img src={BASE+"assets/stamp.png"} alt="" width="1254" height="1254" fetchPriority="high"/></div>
-            <svg viewBox="0 0 240 120" fill="none" stroke="currentColor" strokeWidth="2">
-              <circle cx="174" cy="60" r="56"/><circle cx="174" cy="60" r="49"/>
-              <path id="postmark-arc" d="M134 60a40 40 0 1 1 80 0a40 40 0 1 1-80 0" stroke="none"/>
-              <text fill="currentColor" stroke="none" fontSize="12" letterSpacing="2"><textPath href="#postmark-arc">SOUFIANE • HAOUDI • COPY • </textPath></text>
-              <path d={LOOP} transform="translate(174 60) scale(.09) translate(-694 -413)" strokeWidth="74" strokeLinecap="round"/>
-              {[38,52,66,80].map(y=><path key={y} d={`M0 ${y} q30 -16 60 0 t60 0`}/>)}
-            </svg>
-          </div>
-        </div>
-        <div className="folio cap"><span>01 / Portfolio</span><span>English · Français · Darija</span></div>
-      </section>
+      <Hero/>
+      <button className="chat" aria-label="Let’s talk" onClick={() => openContact()}><MessageCircleMore size={22}/></button>
       <SelectedWork onSelect={setActiveProject}/>
       <section id="approach" className="sheet approach">
-        <div className="section-top cap"><span>02 / The approach</span><span>Listen first. Write second.</span></div>
+        <div className="section-top cap"><span>The approach</span><span>Listen first. Write second.</span></div>
         <div className="approach-top">
-          <h2>Same product.<br/><em>Different questions.</em></h2>
+          <h2>Same product. <em>Different questions.</em></h2>
           <p className="approach-intro">Imagine two readers considering the same supplement. Here’s how I’d choose the opening shot for each ad.</p>
         </div>
         <OpeningExamples/>
-        <div className="process-grid">{[{n:"01",title:"Listen closely.",text:"I read reviews and customer conversations to find the moment someone almost walked away. What gave them pause?"},{n:"02",title:"Explore angles.",text:"I try a story, a demonstration and a direct answer. Then I choose the angle your product can back up."},{n:"03",title:"Write the copy.",text:"I write each version for one reader, with a clear next step and a question your team can test."}].map(step=><div className="cord" key={step.n}><article className="glass-card"><span className="cap">{step.n} /</span><h3>{step.title}</h3><p>{step.text}</p></article></div>)}</div>
+        <div className="process-grid">{[{n:"01",title:"Listen closely.",text:"I read reviews and customer conversations to find the moment someone almost walked away. What gave them pause?"},{n:"02",title:"Explore angles.",text:"I try a story, a demonstration and a direct answer. Then I choose the angle your product can back up."},{n:"03",title:"Write the copy.",text:"I write each version for one reader, with a clear next step and a question your team can test."}].map(step=><div className="cord" key={step.n}><article className="glass-card"><span className="process-icon">{step.n === "01" ? <Headphones/> : step.n === "02" ? <Lightbulb/> : <PencilLine/>}</span><h3>{step.title}</h3><p>{step.text}</p></article></div>)}</div>
         <div className="language-line cap"><span>Built around your reader</span><span>English / French / Arabic & Darija</span></div>
       </section>
+      <AboutMe/>
       <section id="services" className="sheet services">
-        <div className="section-top cap"><span>03 / Ways to work together</span><span>From insight to execution</span></div><div className="services-heading"><h2>A sharper message.<br/><em>A useful next move.</em></h2><p>Bring me the product, the offer, or the page<br/>that isn’t saying what it should.</p></div>
-        <div className="service-list">{services.map((service,i)=><article className={`service ${expanded===i?"open":""}`} key={service.title}><button className="service-toggle" aria-expanded={expanded===i} aria-controls={`service-${i}`} onClick={()=>setExpanded(expanded===i?null:i)}><span className="service-num cap">0{i+1}</span><span>{service.title}</span>{expanded===i?<Minus size={24}/>:<Plus size={24}/>}</button><div className="service-content" id={`service-${i}`} inert={expanded!==i}><div className="service-content-inner"><div><h3>{service.intro}</h3><p>{service.body}</p><button className="text-link" onClick={()=>openContact(service.title)}>Talk about your project <ArrowUpRight size={16}/></button></div><ul>{service.items.map(item=><li key={item}><ArrowUpRight size={12}/>{item}</li>)}</ul></div></div></article>)}</div>
+        <div className="section-top cap"><span>Ways to work together</span><span>From idea to copy</span></div><div className="services-heading" data-reveal>
+          <h2>One idea. <em>Many ways to use it.</em></h2>
+          <p>I can write a single ad, build your full sales funnel or find where your existing funnel is costing you money.</p>
+        </div>
+        <div className="service-list">
+          {services.map((service, i) => {
+            const open = expanded === i;
+            const Icon = [PenTool, FileText, Search][i];
+            return (
+              <article key={service.title} className={`service ${open ? "open" : ""}`}>
+                <button className="service-toggle" aria-expanded={open} aria-controls={`service-${i}`}
+                  onClick={() => setExpanded(open ? null : i)}>
+                  <span className="service-icon"><Icon/></span>
+                  <span className="service-title">{service.title}</span>
+                  <span className="service-intro">{service.intro}</span>
+                  {open ? <Minus/> : <Plus/>}
+                </button>
+                <div className="service-content" id={`service-${i}`} inert={!open}>
+                  <div className="service-content-inner">
+                    <p>{service.body}</p>
+                    <button className="text-link" onClick={() => openContact(service.title)}>
+                      Talk about your project <ArrowUpRight size={16}/>
+                    </button>
+                    <ul>{service.items.map(item => <li key={item}><ArrowUpRight size={12}/>{item}</li>)}</ul>
+                  </div>
+                </div>
+              </article>
+            );
+          })}
+        </div>
         <div className="service-bottom cap"><span>Focused projects or ongoing creative support</span><span>One clear brief to start.</span></div>
       </section>
       <section id="contact" className="sheet contact">
-        <div className="section-top cap"><span>04 / Your next chapter</span><span>Let’s make it clear</span></div><div className="contact-main"><span className="contact-star" aria-hidden="true">✳︎</span><h2>Got a product?<br/><em>Let’s find its angle.</em></h2><p>Tell me what you sell and one question<br/>your customers keep asking.</p><button className="primary-button" onClick={()=>openContact()}>Start a project <ArrowUpRight size={19}/></button><div className="contact-details"><a href={`mailto:${EMAIL}`}>{EMAIL} <ArrowUpRight size={14}/></a><a href="tel:+212615481049">+212 615-481049 <ArrowUpRight size={14}/></a></div><span className="contact-small cap">A few details. A good starting point.</span></div>
-        <footer><a href="#home" className="footer-name">Soufiane Haoudi<span>DR Copywriter & Creative Strategist</span></a><p className="cap">© {new Date().getFullYear()} Soufiane Haoudi</p><a className="back-top cap" href="#home">Back to top <ArrowRight size={15}/></a></footer>
+        <div className="section-top cap"><span>Contact</span><span>Infinite Ideas · One reader</span></div>
+        <div className="contact-main">
+          <h2>Got a product?<br/><em>Let’s find its angle.</em></h2>
+          <div className="portrait-space"><Portrait/></div>
+          <p>Tell me what you sell and one question <br/>your customers keep asking.</p>
+          <button className="primary-button" onClick={()=>openContact()}>Start a project <ArrowUpRight size={19}/></button>
+          <div className="contact-details">
+            <a href={`mailto:${EMAIL}`}>{EMAIL} <ArrowUpRight size={14}/></a>
+            <a href="tel:+212615481049">+212 615-481049 <ArrowUpRight size={14}/></a>
+            <div className="social-links">
+              <a href="https://x.com/Haoudi_Soufiane" target="_blank" rel="noopener noreferrer">
+                X <ArrowUpRight size={14} aria-hidden="true"/>
+              </a>
+              <a href="https://www.instagram.com/soufiane.ha" target="_blank" rel="noopener noreferrer">
+                Instagram <ArrowUpRight size={14} aria-hidden="true"/>
+              </a>
+            </div>
+          </div>
+          <span className="contact-small cap">A few details. A good starting point.</span>
+        </div>
+        <footer>
+          <a href="#home" className="footer-name" data-reveal="wordmark" aria-label="Soofiane home">
+            <BrandArt footer/><span>DR Copywriter &amp; Creative Strategist</span>
+          </a>
+          <p className="cap">© {new Date().getFullYear()} Soofiane</p>
+          <a className="back-top cap" href="#home">Back to top <ArrowRight size={15}/></a>
+        </footer>
       </section>
     </main>
-    <dialog ref={caseDialog} className="case-dialog" onCancel={()=>setActiveProject(null)} onClose={()=>setActiveProject(null)} onClick={e=>{if(e.target===e.currentTarget)setActiveProject(null);}} aria-labelledby="case-title">
+    {/* A queued close event can arrive after a dialog has already reopened. */}
+    <dialog ref={caseDialog} className="case-dialog" aria-labelledby="case-title"
+      onCancel={() => setActiveProject(null)}
+      onClose={event => { if (!event.currentTarget.open) setActiveProject(null); }}
+      onClick={event => { if (event.target === event.currentTarget) setActiveProject(null); }}>
       {project && <div className="case-inner">
         <div className="dialog-header cap">
           <span>{project.label}</span>
@@ -419,7 +589,10 @@ export default function Home() {
         </div>
       </div>}
     </dialog>
-    <dialog ref={contactDialog} className="contact-dialog" onCancel={()=>setContactOpen(false)} onClose={()=>setContactOpen(false)} onClick={e=>{if(e.target===e.currentTarget)setContactOpen(false);}} aria-labelledby="inquiry-title">
+    <dialog ref={contactDialog} className="contact-dialog" aria-labelledby="inquiry-title"
+      onCancel={() => setContactOpen(false)}
+      onClose={event => { if (!event.currentTarget.open) setContactOpen(false); }}
+      onClick={event => { if (event.target === event.currentTarget) setContactOpen(false); }}>
       <div className="dialog-header cap"><span>A new conversation</span><button onClick={()=>setContactOpen(false)} aria-label="Close project inquiry"><X size={22}/></button></div>
       {draftRequested ? <div className="form-success" role="status"><div className="success-mark"><Check size={30}/></div><h2 id="inquiry-title">Let’s start<br/><em>a conversation.</em></h2><p>If your email app opened, review the draft and send it when you’re ready. Nothing was sent automatically. If no draft appeared, email me at {EMAIL}.</p><a className="primary-button" ref={fallbackEmail} href={`mailto:${EMAIL}`}>Email Soufiane <ArrowUpRight size={18}/></a></div> : <><h2 id="inquiry-title">Tell me about<br/><em>your project.</em></h2><p className="form-intro">A little context goes a long way. Or <a href={`mailto:${EMAIL}`}>email me directly</a>.</p><form onSubmit={submitInquiry}>
         <div className="form-row"><label>Your name<input name="name" autoComplete="name" required maxLength={120} placeholder="What should I call you?"/></label><label>Email address<input type="email" name="email" autoComplete="email" required maxLength={254} placeholder="you@company.com"/></label></div>

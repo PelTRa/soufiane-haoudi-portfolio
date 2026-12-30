@@ -1,1 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#1d3b3d"/><text x="9" y="45" font-family="Georgia,serif" font-size="42" letter-spacing="-5" fill="#f5f2e9">sh.</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="14" fill="#1d50bd"/>
+  <path d="M694 413C738 353 760 312 812 312C869 312 914 356 914 413C914 470 869 514 812 514C760 514 738 473 694 413C650 353 628 312 576 312C519 312 474 356 474 413C474 470 519 514 576 514C628 514 650 473 694 413Z" transform="translate(32 32) scale(.1) translate(-694 -413)" fill="none" stroke="#faf7ef" stroke-width="74" stroke-linecap="round"/>
+</svg>
